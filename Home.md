@@ -26,3 +26,6 @@ Pierwszym krokiem w pracach nad projektem była analiza narzędzia jakim jest Sc
 3. Główna pętla wykorzystując globalną zmienną ustawi id robota który ma wykonać kolejny ruch, a następnie wyśle odpowiedni komunikat. Komunikat zostanie odebrany przez wszystkie roboty leczy jedynie robot o odpowiednim identyfikatorze będzie mógł wykonać kolejny krok. Dzięki temu uzyskujemy pewność że w danej chwili swój program wykonuje co najwyżej jeden robot co likwiduje problem z kolizjami podczas używania zmiennych globalnych.
 3. Analogicznie będzie wyglądało działanie sensorów. Każdy robot będzie sekwencyjnie odwoływał się do swoich sensorów w taki sposób że jednocześnie co najwyżej jeden sensor będzie korzystał z globalnych zmiennych.
 
+### Prototypy
+
+https://scratch.mit.edu/projects/54919658/
