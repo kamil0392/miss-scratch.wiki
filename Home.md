@@ -26,6 +26,70 @@ Pierwszym krokiem w pracach nad projektem była analiza narzędzia jakim jest Sc
 3. Główna pętla wykorzystując globalną zmienną ustawi id robota który ma wykonać kolejny ruch, a następnie wyśle odpowiedni komunikat. Komunikat zostanie odebrany przez wszystkie roboty leczy jedynie robot o odpowiednim identyfikatorze będzie mógł wykonać kolejny krok. Dzięki temu uzyskujemy pewność że w danej chwili swój program wykonuje co najwyżej jeden robot co likwiduje problem z kolizjami podczas używania zmiennych globalnych.
 3. Analogicznie będzie wyglądało działanie sensorów. Każdy robot będzie sekwencyjnie odwoływał się do swoich sensorów w taki sposób że jednocześnie co najwyżej jeden sensor będzie korzystał z globalnych zmiennych.
 
+### Architektura projektu
+
+#### Komunikacja pomiędzy modułami
+
+Podstawowy system wiadomości w Scratch pozwala na przekazanie jedynie identyfikatora do odbiorcy. Dla naszego projektu jest to oczywiście nie wystarczające. Aby przekazać większą ilość informacji do odbiorcy należy skorzystać ze zmiennych globalny, w naszym przypadku globalnej listy. Aby komunikacja przebiegła pomyślnie należy ustalić interfejsy dla każdego modułu. Minusem jest to że za prawidłowe przekazanie argumentów (ich liczba oraz kolejność) odpowiada jedynie użytkownik ponieważ nie można wykonać walidacji,
+
+Przykładowe wywołanie:
+
+![Przykładowe wywołanie](http://i.imgur.com/5BMNdJJ.png)
+
+#### Inicjalizacja sceny
+
+Aby stworzyć robota wyposażonego w konkretne sensory użytkownik musi doprowadzić listę do następującej postaci:
+
+1. Na pozycji pierwszej unikalny identyfikator robota
+2. Na pozycji drugiej współrzędna x robota
+3. Na pozycji trzeciej współrzędna y robota
+4. Na pozycji czwartej wartość kąta obrotu
+5. Na pozycjach od piątej wzwyż identyfikatory modułów dodatkowych
+
+oraz nadać sygnał initialize_robot.
+
+Przykładowe wywołanie:
+
+![Przykładowe wywołanie](http://i.imgur.com/bPcyxCU.png)
+
+Zamieszczone wywołanie stworzy nowego robota w położeniu [-14, 76], obróconego o kąt 60 stopni względem pozycji wyjściowej wyposażonego w dodatkowe moduły o identyfikatorach 1 (napęd różnicowy) oraz 2 (sensor koloru przed robotem).
+
+#### Odczyt sensora
+
+Aby odczytać sensor użytkownik musi doprowadzić listę do następującej postaci:
+
+1. Na pozycji pierwszej identyfikator robota
+
+oraz nadać sygnał check_sensor.
+
+Przykładowe wywołanie:
+
+![Przykładowe wywołanie](http://i.imgur.com/5BMNdJJ.png)
+
+W odpowiedzi sensor ustawi listę w następujący sposób:
+
+1. Na pozycji pierwszej wartość 1 jeśli prawa część sensora znajduje się nad czarnym tłem, 0 w przeciwnym przypadku
+2. Na pozycji drugiej wartość 1 jeśli środkowa część sensora znajduje się nad czarnym tłem, 0 w przeciwnym przypadku
+3. Na pozycji trzeciej wartość 1 jeśli lewa część sensora znajduje się nad czarnym tłem, 0 w przeciwnym przypadku
+
+#### Użycie napędu różnicowego
+
+Aby użyć napędu różnicowego użytkownik musi doprowadzić listę do następującej postaci:
+
+1. Na pozycji pierwszej identyfikator robota
+2. Na pozycji drugiej prędkość prawego koła robota
+3. Na pozycji trzeciej prędkość lewego koła
+
+oraz nadać sygnał engine_tick.
+
+Przykładowe wywołanie:
+
+![Przykładowe wywołanie](http://i.imgur.com/38WaY1F.png)
+
+W odpowiedzi napęd przesunie się w nowe położenie i wyśle do wszystkich elementów robota sygnał uaktualniający ich położenie.
+
 ### Prototypy
 
 https://scratch.mit.edu/projects/54919658/
+
+https://scratch.mit.edu/projects/54918780/
