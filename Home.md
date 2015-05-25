@@ -130,6 +130,12 @@ W tym przykładzie pojedynczy robot znajduje sie na białej mapie na której nam
 
 ![Przykładowe wywołanie](http://i.imgur.com/aVfNtPQ.png)
 
+3. Labirynt
+
+W opisywanym demie robot wyposażony w napęd różnicowy i sensor ścian znajduje się wewnątrz labiryntu a jego zadaniem jest dotarcie do żółtej kuli. Robot realizuje prosty algorytm: jeśli to możliwe skręca w prawo, w przeciwnym razie jedzie prosto a jeśli napotka na ścianę przed sobą wtedy skręca w lewo.
+
+![Przykładowe wywołanie](http://i.imgur.com/FfK1cSU.png)
+ 
 
 ### Prototypy
 
