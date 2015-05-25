@@ -102,7 +102,13 @@ Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolor
 
 ![Przykładowe wywołanie](http://i.imgur.com/dx67r3q.png)
 
-3. Sensor ścian
+3. Sensor kolizji dookoła robota
+
+Sensor wywoływany bez żadnego argumentu. Jedyna wartością zwracaną jest pojedyncza wartość logiczna określająca czy kolizja następuje. Przykładowe zastosowanie: odbijanie się od ścian.
+
+![Przykładowe wywołanie](http://i.imgur.com/s723kEK.png)
+
+4. Sensor ścian
 
 Stworzony sensor wykrywa ściany przed i po prawej stronie stronie robota zwracając dwie wartości opisujące stan kolizji z ewentualnymi ścianami. Świetnie nadaje się do implementacji poruszania się po mapie z przeszkodami regularnych kształtów. Przykładowe zastosowanie: labirynt. 
 
