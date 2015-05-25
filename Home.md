@@ -88,6 +88,14 @@ Przykładowe wywołanie:
 
 W odpowiedzi napęd przesunie się w nowe położenie i wyśle do wszystkich elementów robota sygnał uaktualniający ich położenie.
 
+### Stworzone sensory
+
+1. Trójpunktowy sensor czarnego koloru przed robotem
+
+Prosty sensor, który nie wymaga podawania dodatkowych parametrów użycia. Zwraca trzy wartości, z których każda opisuje wartość logiczną kolizji jednej z trzech części sensora z kolorem czarnym (0 - brak kolizji, 1 - kolizja zachodzi). Przykładowe zastosowanie: line follower. 
+
+### Stworzone efektory
+
 ### Prototypy
 
 https://scratch.mit.edu/projects/54919658/
