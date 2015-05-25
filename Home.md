@@ -102,6 +102,12 @@ Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolor
 
 ![Przykładowe wywołanie](http://i.imgur.com/dx67r3q.png)
 
+3. Sensor ścian
+
+Stworzony sensor wykrywa ściany przed i po prawej stronie stronie robota zwracając dwie wartości opisujące stan kolizji z ewentualnymi ścianami. Świetnie nadaje się do implementacji poruszania się po mapie z przeszkodami regularnych kształtów. Przykładowe zastosowanie: labirynt. 
+
+![Przykładowe wywołanie](http://i.imgur.com/m4Lv1b8.png)
+
 ### Stworzone efektory
 
 1. Napęd różnicowy.
@@ -109,6 +115,21 @@ Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolor
 Efektor napędu różnicowego pozwala robotowi na poruszanie się. Jako argumenty wywołania przyjmuje dwie wartości liczbowe reprezentujące prędkości prawego i lewego koła. Dla wygody użytkownika zostały stworzone nakładki na wywołanie efektora które umożliwiają również wywołanie go przez podanie prędkości liniowej i kątowej. 
 
 ![Przykładowe wywołanie](http://i.imgur.com/FnwHeIm.png)
+
+### Stworzone dema
+
+1. Odbijanie się od ścian
+
+W stworzonym przykładzie po ekranie po rusza się wiele robotów z których każdy wyposażony jest w sensor kolizji ze ścianą. Po detekcji kolizji robot zmienia kierunek odbijając się od ściany.
+
+![Przykładowe wywołanie](http://i.imgur.com/y6in8W6.png)
+
+2. Line follower
+
+W tym przykładzie pojedynczy robot znajduje sie na białej mapie na której namalowano czarną trasę. Po uruchomieniu robot zaczyna się poruszać starając się nie wypaść z trasy. Robot jest wyposażony w prosty trójelementowy sensor koloru.
+
+![Przykładowe wywołanie](http://i.imgur.com/aVfNtPQ.png)
+
 
 ### Prototypy
 
