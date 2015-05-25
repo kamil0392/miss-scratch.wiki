@@ -148,6 +148,11 @@ W tym przykładowym programie robot używa 12-kierunkowego sensora w poszukiwani
 
 ![Przykładowe wywołanie](http://i.imgur.com/9dPZPzE.png)
 
+### Do zrobienia
+
+1. Efektor chwytak - po uruchomieniu sprawdza czy w jego zasięgu znajduje się obiekt i jeśli tak łapie go i porusza wraz z robotem.
+2. Demo - poruszanie się do wyznaczonego celu omijając przeszkody
+3. Wymiana danych pomiędzy robotami
 
 ### Prototypy
 
