@@ -94,7 +94,21 @@ W odpowiedzi napęd przesunie się w nowe położenie i wyśle do wszystkich ele
 
 Prosty sensor, który nie wymaga podawania dodatkowych parametrów użycia. Zwraca trzy wartości, z których każda opisuje wartość logiczną kolizji jednej z trzech części sensora z kolorem czarnym (0 - brak kolizji, 1 - kolizja zachodzi). Przykładowe zastosowanie: line follower. 
 
+![Przykładowe wywołanie](http://i.imgur.com/dlzEMqO.png)
+
+2. 12-kierunkowy sensor koloru
+
+Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolorem czarnym wokół robota. Sensor jest podzielony na 12 segmentów dzięki czemu zwraca kąt pomiędzy kierunkiem robota a kierunkiem do obiektu z dokładnością do 15 stopni. Dodatkowo zwracana jest odległość do obiektu. Przykładowe zastosowanie: śledzenie poruszającego się obiektu.
+
+![Przykładowe wywołanie](http://i.imgur.com/dx67r3q.png)
+
 ### Stworzone efektory
+
+1. Napęd różnicowy.
+
+Efektor napędu różnicowego pozwala robotowi na poruszanie się. Jako argumenty wywołania przyjmuje dwie wartości liczbowe reprezentujące prędkości prawego i lewego koła. Dla wygody użytkownika zostały stworzone nakładki na wywołanie efektora które umożliwiają również wywołanie go przez podanie prędkości liniowej i kątowej. 
+
+![Przykładowe wywołanie](http://i.imgur.com/FnwHeIm.png)
 
 ### Prototypy
 
