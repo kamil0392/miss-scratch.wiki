@@ -154,6 +154,7 @@ W tym przykładowym programie robot używa 12-kierunkowego sensora w poszukiwani
 2. Poprawienie przykładu ze zbieraniem przedmiotów z użyciem chwytaka
 3. Demo - poruszanie się do wyznaczonego celu omijając przeszkody
 4. Wymiana danych pomiędzy robotami
+5. Demo - nadzorowany przejazd przez wąski korytarz.
 
 ### Prototypy
 
