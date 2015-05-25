@@ -90,25 +90,25 @@ W odpowiedzi napęd przesunie się w nowe położenie i wyśle do wszystkich ele
 
 ### Stworzone sensory
 
-1. Trójpunktowy sensor czarnego koloru przed robotem
+#### Trójpunktowy sensor czarnego koloru przed robotem
 
 Prosty sensor, który nie wymaga podawania dodatkowych parametrów użycia. Zwraca trzy wartości, z których każda opisuje wartość logiczną kolizji jednej z trzech części sensora z kolorem czarnym (0 - brak kolizji, 1 - kolizja zachodzi). Przykładowe zastosowanie: line follower. 
 
 ![Przykładowe wywołanie](http://i.imgur.com/dlzEMqO.png)
 
-2. 12-kierunkowy sensor koloru
+#### 12-kierunkowy sensor koloru
 
 Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolorem czarnym wokół robota. Sensor jest podzielony na 12 segmentów dzięki czemu zwraca kąt pomiędzy kierunkiem robota a kierunkiem do obiektu z dokładnością do 15 stopni. Dodatkowo zwracana jest odległość do obiektu. Przykładowe zastosowanie: śledzenie poruszającego się obiektu.
 
 ![Przykładowe wywołanie](http://i.imgur.com/dx67r3q.png)
 
-3. Sensor kolizji dookoła robota
+#### Sensor kolizji dookoła robota
 
 Sensor wywoływany bez żadnego argumentu. Jedyna wartością zwracaną jest pojedyncza wartość logiczna określająca czy kolizja następuje. Przykładowe zastosowanie: odbijanie się od ścian.
 
 ![Przykładowe wywołanie](http://i.imgur.com/s723kEK.png)
 
-4. Sensor ścian
+#### Sensor ścian
 
 Stworzony sensor wykrywa ściany przed i po prawej stronie stronie robota zwracając dwie wartości opisujące stan kolizji z ewentualnymi ścianami. Świetnie nadaje się do implementacji poruszania się po mapie z przeszkodami regularnych kształtów. Przykładowe zastosowanie: labirynt. 
 
@@ -116,7 +116,7 @@ Stworzony sensor wykrywa ściany przed i po prawej stronie stronie robota zwraca
 
 ### Stworzone efektory
 
-1. Napęd różnicowy.
+#### Napęd różnicowy.
 
 Efektor napędu różnicowego pozwala robotowi na poruszanie się. Jako argumenty wywołania przyjmuje dwie wartości liczbowe reprezentujące prędkości prawego i lewego koła. Dla wygody użytkownika zostały stworzone nakładki na wywołanie efektora które umożliwiają również wywołanie go przez podanie prędkości liniowej i kątowej. 
 
@@ -124,24 +124,30 @@ Efektor napędu różnicowego pozwala robotowi na poruszanie się. Jako argument
 
 ### Stworzone dema
 
-1. Odbijanie się od ścian
+#### Odbijanie się od ścian
 
 W stworzonym przykładzie po ekranie po rusza się wiele robotów z których każdy wyposażony jest w sensor kolizji ze ścianą. Po detekcji kolizji robot zmienia kierunek odbijając się od ściany.
 
 ![Przykładowe wywołanie](http://i.imgur.com/y6in8W6.png)
 
-2. Line follower
+#### Line follower
 
 W tym przykładzie pojedynczy robot znajduje sie na białej mapie na której namalowano czarną trasę. Po uruchomieniu robot zaczyna się poruszać starając się nie wypaść z trasy. Robot jest wyposażony w prosty trójelementowy sensor koloru.
 
 ![Przykładowe wywołanie](http://i.imgur.com/aVfNtPQ.png)
 
-3. Labirynt
+#### Labirynt
 
 W opisywanym demie robot wyposażony w napęd różnicowy i sensor ścian znajduje się wewnątrz labiryntu a jego zadaniem jest dotarcie do żółtej kuli. Robot realizuje prosty algorytm: jeśli to możliwe skręca w prawo, w przeciwnym razie jedzie prosto a jeśli napotka na ścianę przed sobą wtedy skręca w lewo.
 
 ![Przykładowe wywołanie](http://i.imgur.com/FfK1cSU.png)
  
+#### Zbieranie przedmiotów
+
+W tym przykładowym programie robot używa 12-kierunkowego sensora w poszukiwaniu przedmiotów na mapie. Po znalezieniu przedmiotu łapie go i odwozi na zaznaczony obszar po środku mapy gdzie upuszcza przedmiot.
+
+![Przykładowe wywołanie](http://i.imgur.com/9dPZPzE.png)
+
 
 ### Prototypy
 
