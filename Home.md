@@ -104,9 +104,9 @@ Kolejny sensor koloru, uruchamiany bez parametrów. Poszukuje on kolizji z kolor
 
 #### Sensor kolizji dookoła robota
 
-Sensor wywoływany bez żadnego argumentu. Jedyna wartością zwracaną jest pojedyncza wartość logiczna określająca czy kolizja następuje. Przykładowe zastosowanie: odbijanie się od ścian.
+Sensor ten zajmuje się wykrywaniem bliskości innych sensorów tego samego typu. Aby umożliwić komunikację między sensorami różnych robotów muszą one implementować pewien interfejs a konkretnie muszą odpowiadać na wiadomości "pinkDistance" oraz "getPinkParams"
 
-![Przykładowe wywołanie](http://i.imgur.com/s723kEK.png)
+![](http://i.imgur.com/lcfZ84n.png)
 
 #### Sensor ścian
 
@@ -128,7 +128,7 @@ Efektor napędu różnicowego pozwala robotowi na poruszanie się. Jako argument
 
 W stworzonym przykładzie po ekranie po rusza się wiele robotów z których każdy wyposażony jest w sensor kolizji ze ścianą. Po detekcji kolizji robot zmienia kierunek odbijając się od ściany.
 
-![Przykładowe wywołanie](http://i.imgur.com/y6in8W6.png)
+![](http://i.imgur.com/YyVuHBf.png)
 
 #### Line follower
 
