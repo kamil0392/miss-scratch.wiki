@@ -17,11 +17,11 @@ Inizjalizację pozycji obiektów dokonuje się w metodzie "initialize". Na powy�
 W odpowiedzi na wiadomość "initialize_robot", robot oraz wszystkie sensory i efektory z nim związane wykonują niemal identyczną sekwencję inizjalizacyjną, dzięki której w dalszej części programu robot może z łatwością komunikować się ze swoimi komponentami.
 
 initialize_robot
-Parametry wejściowe
-- id
-- x
-- y
-- angle
+* wejście
+    - id
+    - x
+    - y
+    - angle
 
 ## Sensory
 
