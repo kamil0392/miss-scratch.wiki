@@ -92,6 +92,6 @@ Samo działanie chwytaka jest bardzo ciekawe ponieważ wymagało ono komunikacji
 
 Jest to prosty obiekt, który zawiera prostą logikę inicjalizacyjną (niemal identyczną do tej przedstawionej wyżej) i nic więcej. Możemy dzięki temu tworzyć dowolną ilość koszy w dowolnych miejscach na planszy. W środku ma on ciemniejszy odcień różu, którego szukają roboty z podniesionym obiektem. Po odnalezieniu roboty upuszczają obiekty wewenątrz kosza.
 
-## Implementacja algorytmu
+## Uwagi do implementacji algorytmu
 
 Należy pamiętać, że framework opiera się na zasadzie "cooperative multitasking" co oznacza, że każdy proces (robot) jest odpowiedzialny za zakończenie swojej pracy w pewnym skończonym czasie. Jeśli tego nie dokona to cały system się zwiesi. Robot winien w każdym kroku podjąć decyzję o akcji do wykonania, wykonać ją a nasępnie zakończyć działania aby umożliwić innym robotom update. Dlatego w samej logice robota nie może znaleźć się pętla nieskończona. Znajduje się ona natomiast w duszku "start", który iteruje po dostępnych robotach i wysyła sygnał "run" do robota, na którego nastała kolej.
