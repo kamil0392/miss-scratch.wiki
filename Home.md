@@ -146,7 +146,7 @@ W opisywanym demie robot wyposażony w napęd różnicowy i sensor ścian znajdu
 
 W tym przykładowym programie robot używa 12-kierunkowego sensora w poszukiwaniu przedmiotów na mapie. Po znalezieniu przedmiotu łapie go i odwozi na zaznaczony obszar po środku mapy gdzie upuszcza przedmiot.
 
-![Przykładowe wywołanie](http://i.imgur.com/9dPZPzE.png)
+![](http://i.imgur.com/MIIwCwY.png)
 
 ### Do zrobienia
 
