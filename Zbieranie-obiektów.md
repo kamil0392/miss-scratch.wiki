@@ -2,7 +2,7 @@
 
 Link do projektu na scratch: [link](https://scratch.mit.edu/projects/65432314/)
 
-![](http://imgur.com/MIIwCwY)
+![](http://i.imgur.com/MIIwCwY.png)
 
 ## Zarys frameworku
 
