@@ -54,6 +54,8 @@ lub
 
 ### Silnik + koła
 
+![](http://i.imgur.com/CQxmoYd.png)
+
 Silnik służy do łatwego manewrowania robotem za pomocą prostych rozkazów. Do silnika wysyłamy prędkość lewego i prawego koła, a silnik na podstawie tego oraz danych o obecnym położeniu robota i kącie (które posiada z innego źródła, które zostanie opisane niżej) zwraca nową pozycję robota. Należy korzystać z dedykowanej metody "move" dostępnej w duszku robota.
 
 move przyjmuje
@@ -64,6 +66,8 @@ move przyjmuje
 Istnieje także metoda "robotMoved", którą należy wywołać jeśli poruszymy robotem w jakikolwiek inny sposób. Służy ona synchronizacji położeń i orientacji wszystkich komponentów związanych z robotem.
 
 ### Chwytak
+
+![](http://i.imgur.com/aG2zD4N.png)
 
 API chwytaka zawiera 3 metody: 
 - grabberStatus 
