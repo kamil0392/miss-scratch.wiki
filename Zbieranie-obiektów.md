@@ -82,6 +82,16 @@ GrabberDrop upuszcza obiekt.
 
 Samo działanie chwytaka jest bardzo ciekawe ponieważ wymagało ono komunikacji między dwoma w żadnen sposób nie powiązanymi, ale ściśle określonymi obiektami (chwytakiem konkretnego robota a konkretnym obiektem w świecie gdzie obiektów i chwytaków może być bardzo dużo). Aby to umożliwić chwytalne obiekty muszę implementować pewien interfejs a konkretnie muszą odpowiadać na wiadomości "yellowDistance" oraz "activateYellow". YellowDistance służy do określenia, który żółty obiekt znajduje się najbliżej chwytaka (to z tym chcemy się komunikować). Wymieniony zostaje unikalny token (odległość między chwytakiem a obiektem), który później jest wykorzystywany do nawiązania stałego połączenia. Rozwiązanie to wymuszone jest brakiem możliwości iterowania po duszkach. Jedyne co można zrobić aby to zastąpić, to wysłać do wszystkich duszków po tórych chcielibyśmy iterować wiadomość a odpowiedzi zgromadzić w jakiejś tabicy. Można z niej następnie wyfiltrować te, które nas interesują. 
 
+## Inne duszki
+
+### Żółty obiekt
+
+Żółte obiekty są "przenaszalne". To znaczy, że implementują odpowiedzi na sygnały "yellowDistance" oraz "activateYellow". Generalnie są bardzo podobne do robotów, tylko nie zawierają implementacji "run", co sprawia, że są statycznymi obiektami, dopóki nie wejdą w interakcję z robotem. Żółte obiekty w zależności od obecnego stanu (na ziemi, poniesiony, w koszu) mają lekko inne kolory, co sprawia, że roboty nie mylą obiektów w koszu z obiektami na ziemi i nie odbierają obiektów innym robotom.
+
+### Różowy kosz
+
+Jest to prosty obiekt, który zawiera prostą logikę inicjalizacyjną (niemal identyczną do tej przedstawionej wyżej) i nic więcej. Możemy dzięki temu tworzyć dowolną ilość koszy w dowolnych miejscach na planszy. W środku ma on ciemniejszy odcień różu, którego szukają roboty z podniesionym obiektem. Po odnalezieniu roboty upuszczają obiekty wewenątrz kosza.
+
 ## Implementacja algorytmu
 
 Należy pamiętać, że framework opiera się na zasadzie "cooperative multitasking" co oznacza, że każdy proces (robot) jest odpowiedzialny za zakończenie swojej pracy w pewnym skończonym czasie. Jeśli tego nie dokona to cały system się zwiesi. Robot winien w każdym kroku podjąć decyzję o akcji do wykonania, wykonać ją a nasępnie zakończyć działania aby umożliwić innym robotom update. Dlatego w samej logice robota nie może znaleźć się pętla nieskończona. Znajduje się ona natomiast w duszku "start", który iteruje po dostępnych robotach i wysyła sygnał "run" do robota, na którego nastała kolej.
