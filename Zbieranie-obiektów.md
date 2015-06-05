@@ -16,25 +16,55 @@ Inizjalizację pozycji obiektów dokonuje się w metodzie "initialize". Na powy�
 
 W odpowiedzi na wiadomość "initialize_robot", robot oraz wszystkie sensory i efektory z nim związane wykonują niemal identyczną sekwencję inizjalizacyjną, dzięki której w dalszej części programu robot może z łatwością komunikować się ze swoimi komponentami.
 
-initialize_robot
-* wejście
-    - id
-    - x
-    - y
-    - angle
+initialize_robot przyjmuje:
+- id
+- x
+- y
+- kąt
+
+Inicjalizacja samego robota
+
+![](http://i.imgur.com/yKuMajb.png)
+
+Inicjalizacja chwytaka robota
+
+![](http://i.imgur.com/LEWewSN.png)
+
+Inicjalizacja polega na zaznaczeniu, że obiekt został zainicjalizowany (w przypadku robotów i ich komponentów odbywa się to przed nadanie im wspólnego id, w przypadku żółtych obiektów wystarcza prosta flaga) i sklonowaniu siebie. W ostatnim kroku inicjalizacji w duszku "start" wołamy "finalize_init", która powoduje usunięcie wszystkich niezainicjalizowanych duszków.
 
 ## Sensory
 
 ### Sensor odległości
- 
-pass
+
+![](http://i.imgur.com/SgyqTou.png)
+
+Sensor ten powiększa się pokrywając coraz większy teren. Mierzy odległość od pewnego ustalonego koloru z dokładnością do 30px oraz kąt o który należy obrócić robota aby obiekt znajdował się bezpośrednio przed nim z dokłądnością do 30<sup>o</sup>. Aby go aktywować należy wysłać sygnał "findColorX" gdzie ColorX to Yellow, Black lub Pink (użytkownik może z łatwością na przykładzie dostępnej implementacji dodać własne kolory). W duszku robota są dostępne metody o nazwie "findColorX", które wysyłają odpowiednie sygnały do sensora. W ogólnym przypadku lepiej jest korzystać z tych dedykowanych metod niż implementować własne ponieważ są przetestowane oraz kod do komunikacji potrafi bardzo zaśmiecić resztę kodu jeśli się go nie odizoluje.
+
+findColorX zwraca:
+- kąt obrotu do koloru X
+- odległość od koloru X
+
+w przypadku sukcesu
+
+lub
+
+- 9999 w przypadku porażki
 
 ## Efektory
 
 ### Silnik + koła
 
-pass
+Silnik służy do łatwego manewrowania robotem za pomocą prostych rozkazów. Do silnika wysyłamy prędkość lewego i prawego koła, a silnik na podstawie tego oraz danych o obecnym położeniu robota i kącie (które posiada z innego źródła, które zostanie opisane niżej) zwraca nową pozycję robota. Należy korzystać z dedykowanej metody "move" dostępnej w duszku robota.
+
+move przyjmuje
+
+- prędkość lewego koła
+- prędkość prawego koła
+
+Istnieje także metoda "robotMoved", którą należy wywołać jeśli poruszymy robotem w jakikolwiek inny sposób. Służy ona synchronizacji położeń i orientacji wszystkich komponentów związanych z robotem.
 
 ### Chwytak
 
-pass
+## Implementacja algorytmu
+
+Należy pamiętać, że framework opiera się na zasadzie "cooperative multitasking" co oznacza, że każdy proces (robot) jest odpowiedzialny za zakończenie swojej pracy w pewnym skończonym czasie. Jeśli tego nie dokona to cały system się zwiesi. Robot winien w każdym kroku podjąć decyzję o akcji do wykonania, wykonać ją a nasępnie zakończyć działania aby umożliwić innym robotom update. Dlatego w samej logice robota nie może znaleźć się pętla nieskończona. Znajduje się ona natomiast w duszku "start", który iteruje po dostępnych robotach i wysyła sygnał "run" do robota, na którego nastała kolej.
