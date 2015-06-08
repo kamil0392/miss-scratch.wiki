@@ -153,8 +153,8 @@ W tym przykładowym programie robot używa 12-kierunkowego sensora w poszukiwani
 1. <del>Efektor chwytak - po uruchomieniu sprawdza czy w jego zasięgu znajduje się obiekt i jeśli tak łapie go i porusza wraz z robotem.</del>
 2. <del>Poprawienie przykładu ze zbieraniem przedmiotów z użyciem chwytaka</del>
 3. <del>Ulepszenie przykładu z wykrywaniem/unikaniem kolizji</del>
-4. Wymiana danych pomiędzy robotami
-5. Demo - nadzorowany przejazd przez wąski korytarz.
+4. <del>Wymiana danych pomiędzy robotami.</del>
+5. <del>Demo - nadzorowany przejazd przez wąski korytarz.</del>
 
 ### Prototypy
 
